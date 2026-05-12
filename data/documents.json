@@ -1,0 +1,42 @@
+[
+  {
+    "id": "chunk_1",
+    "title": "API gateway and request shaping",
+    "text": "The platform protects its public API with a gateway that enforces request quotas, IP throttling, and token-based rate limits. When a client exceeds its limit, excess requests are delayed or rejected before they reach core services."
+  },
+  {
+    "id": "chunk_2",
+    "title": "Burst traffic and autoscaling",
+    "text": "To absorb burst traffic, the system places incoming work on a queue, adds application replicas through autoscaling, and keeps frequently requested responses in a cache. Load balancers spread traffic across healthy pods, while backpressure rules slow non-critical jobs during heavy demand."
+  },
+  {
+    "id": "chunk_3",
+    "title": "Deployment safety controls",
+    "text": "New versions are released through canary deployments. Health checks, feature flags, and automated rollback rules allow the team to stop a bad release quickly without taking the entire platform offline."
+  },
+  {
+    "id": "chunk_4",
+    "title": "Observability and alerting",
+    "text": "Every service emits metrics, structured logs, and traces. Alerting rules watch latency, error rate, and saturation so operators can see performance regressions before customer impact grows."
+  },
+  {
+    "id": "chunk_5",
+    "title": "Data durability and backup",
+    "text": "Operational databases use point-in-time backups and daily snapshots. Objects are replicated to secondary storage so deleted or corrupted records can be restored with a predictable recovery window."
+  },
+  {
+    "id": "chunk_6",
+    "title": "Multi-region resilience",
+    "text": "Critical services run in two regions with asynchronous replication. If one region fails, traffic can fail over to the standby region. Circuit breakers and retry policies reduce cascading failures while the platform recovers."
+  },
+  {
+    "id": "chunk_7",
+    "title": "Search indexing pipeline",
+    "text": "A background indexing pipeline consumes change events from a stream, builds search documents, and updates the retrieval index in batches. The batch model keeps write amplification under control."
+  },
+  {
+    "id": "chunk_8",
+    "title": "Authentication and secret handling",
+    "text": "Internal services use short-lived service credentials and rotate secrets automatically. Sensitive configuration lives in a managed secret store instead of source control."
+  }
+]

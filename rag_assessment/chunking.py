@@ -1,0 +1,26 @@
+"""Text chunking helpers for larger document files."""
+
+from __future__ import annotations
+
+
+def chunk_text(text: str, chunk_size: int = 500, overlap: int = 80) -> list[str]:
+    """Split raw text into overlapping chunks."""
+    cleaned_text = " ".join(text.split())
+    if not cleaned_text:
+        return []
+
+    chunks: list[str] = []
+    start = 0
+    text_length = len(cleaned_text)
+
+    while start < text_length:
+        end = min(start + chunk_size, text_length)
+        chunk = cleaned_text[start:end].strip()
+        if chunk:
+            chunks.append(chunk)
+        if end == text_length:
+            break
+        start = max(end - overlap, start + 1)
+
+    return chunks
+
